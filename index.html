@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um Natal para nós</title>
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="preload" as="image" href="tree.png">
+<link rel="preload" as="image" href="assets/bolinhas.webp">
+<link rel="preload" as="image" href="assets/presentes.webp">
+<link rel="preload" as="image" href="assets/floresta_natal.webp">
+<link rel="preload" as="image" href="assets/abertura.webp" media="(min-width: 601px)">
+<link rel="preload" as="image" href="assets/abertura_mobile.webp" media="(max-width: 600px)">
+<script src="script.js?v=13" defer>
+</script>
+</head>
+<body>
+<div id="snow" aria-hidden="true">
+</div>
+<section id="intro" aria-labelledby="introTitle">
+  <div class="intro-landscape" aria-hidden="true"></div>
+  <div class="intro-vignette" aria-hidden="true"></div>
+  <div class="intro-lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="intro-corner intro-corner-tl" aria-hidden="true"></div>
+  <div class="intro-corner intro-corner-tr" aria-hidden="true"></div>
+  <div class="intro-corner intro-corner-bl" aria-hidden="true"></div>
+  <div class="intro-corner intro-corner-br" aria-hidden="true"></div>
+  <div class="frame intro-invitation">
+    <div class="intro-emblem" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+    <small>DEZEMBRO · UMA SURPRESA</small>
+    <h1 id="introTitle">Entre tantas luzes,<br><em>encontrei você.</em></h1>
+    <p>Guardei alguns pequenos presentes para você.<br>Abra cada um com carinho.</p>
+    <button class="gold" id="start">Descobrir surpresa <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+<button id="skipReveal" type="button" hidden>Pular animação</button>
+<main hidden id="main">
+<header tabindex="-1" id="treeHeading">
+<small>UM NATAL PARA NÓS</small>
+<h1>O meu presente<br>
+<em>favorito é você.</em>
+</h1>
+<p id="treeHint">Toque nos enfeites e nos presentes.</p>
+<div class="discovery">
+<span id="count" aria-live="polite">0 de 8 surpresas descobertas</span>
+<progress id="progress" value="0" max="8" aria-label="Progresso das descobertas">
+</progress>
+</div>
+</header>
+<section class="scene" aria-label="Árvore de Natal interativa">
+<div class="tree-ground" aria-hidden="true"></div>
+<div class="tree-aura" aria-hidden="true">
+</div>
+<img src="tree.png" alt="Pinheiro de Natal tradicional com enfeites e luzes douradas">
+<div id="twinkles" aria-hidden="true"></div>
+<div id="discoveryLights" aria-hidden="true"></div>
+<div id="discoverySparks" aria-hidden="true"></div>
+<button id="secretStar" type="button" hidden aria-label="Abrir a surpresa da estrela"><span aria-hidden="true">✦</span></button>
+<button class="orn ruby" style="--x:56%;--y:20%;--c:#b52f43" data-note="Você é o meu lar." data-photo="assets/fotos/foto1.webp" data-title="💜" aria-label="Lembrança 1: Meu lugar favorito">✦</button>
+<button class="orn golden" style="--x:40%;--y:32%;--c:#cda354" data-note="Você é o meu amor." data-photo="assets/fotos/foto2.webp" data-title="💜" aria-label="Lembrança 2: Meu melhor presente">✦</button>
+<button class="orn pearl" style="--x:65%;--y:39%;--c:#eee0c4" data-note="Você é o meu mundo." data-photo="assets/fotos/foto3.webp" data-title="💜" aria-label="Lembrança 3: Nossos pequenos momentos">✦</button>
+<button class="orn ruby" style="--x:40%;--y:51%;--c:#b52f43" data-note="Você é tudo o que eu preciso." data-photo="assets/fotos/foto4.webp" data-title="💜" aria-label="Lembrança 4: Nosso jeitinho">✦</button>
+<button class="orn golden" style="--x:60%;--y:64%;--c:#cda354" data-note="Você é minha notificação favorita." data-photo="assets/fotos/foto5.webp" data-title="💜" aria-label="Lembrança 5: Minha parte favorita do dia">✦</button>
+<button class="orn pearl" style="--x:44%;--y:78%;--c:#eee0c4" data-note="Você é quem me traz paz." data-photo="assets/fotos/foto6.webp" data-title="💜" aria-label="Lembrança 6: Uma história com a nossa cara">✦</button>
+<div class="gifts" aria-label="Presentes de Natal">
+<button class="gift red" aria-label="Abrir presente vermelho" data-note="você ganhou um vale: Mil beijinhos" data-ticket="Vale beijinhos">
+  <span class="gift-box" aria-hidden="true">
+    <span class="gift-base"></span><span class="gift-lid"><span class="gift-bow"></span></span>
+    <span class="mini-ticket">♥</span>
+    <span class="gift-burst"></span>
+  </span>
+</button>
+<button class="gift green" aria-label="Abrir presente dourado" data-note="Você ganhou um vale: Buquê de Girassóis ou Rosas" data-ticket="Vale flores">
+  <span class="gift-box" aria-hidden="true">
+    <span class="gift-base"></span><span class="gift-lid"><span class="gift-bow"></span></span>
+    <span class="mini-ticket">♥</span>
+    <span class="gift-burst"></span>
+  </span>
+</button>
+</div>
+</section>
+<section class="letter">
+<small>MAIS UM PRESENTE</small>
+<div class="envelope" aria-hidden="true">
+<span>♥</span>
+</div>
+<h2>Uma carta para você</h2>
+<p>Tem algo especial que quero te dizer.</p>
+<button class="gold" id="letter">Abrir minha carta</button>
+<button id="revisitCelebration" class="quiet" hidden>Rever nosso momento especial ♡</button>
+</section>
+<footer>Feito com carinho ♥</footer>
+</main>
+<dialog id="starModal" aria-labelledby="starTitle">
+<button class="close" data-close aria-label="Fechar surpresa da estrela">×</button>
+<div class="star-surprise-emblem" aria-hidden="true"><span>✦</span></div>
+<h2 id="starTitle">Minha estrela favorita</h2>
+<p>Entre todas as estrelas do céu, foi você quem iluminou o meu mundo.</p>
+<button class="gold" data-close>Guardar no coração ♡</button>
+</dialog>
+<dialog id="note" aria-labelledby="noteTitle">
+<button class="close" data-close aria-label="Fechar">×</button>
+<div class="memory-top"><span class="memory-star" aria-hidden="true">✦</span><h2 id="noteTitle"></h2></div>
+<figure class="memory-polaroid" id="notePhoto" hidden>
+  <img id="memoryImage" alt="">
+  <figcaption id="photoCaption"></figcaption>
+</figure>
+<p id="noteText"></p>
+<button class="gold" data-close>Guardar no coração</button>
+</dialog>
+<dialog id="ticketModal" aria-labelledby="ticketText">
+<button class="close" data-close aria-label="Fechar">×</button>
+<div class="ticket-celebration" aria-hidden="true">✧　✦　♥　✦　✧</div>
+<article class="golden-ticket">
+  <div class="ticket-border">
+    <div class="ticket-heart" aria-hidden="true">♥</div>
+    <p class="ticket-message" id="ticketText"></p>
+    <div class="ticket-perforation" aria-hidden="true"></div>
+    <p class="ticket-validity">Válido para sempre ♡</p>
+  </div>
+</article>
+<button class="gold" data-close>Guardar meu vale</button>
+</dialog>
+<dialog id="paper" class="letter-dialog" aria-label="Carta de Natal">
+  <button class="close letter-close" data-close aria-label="Fechar carta">×</button>
+  <div id="letterOpening" class="letter-opening" aria-hidden="true">
+    <div class="opening-halo"></div>
+    <div class="envelope-scene">
+      <div class="envelope-back"></div>
+      <div class="envelope-fold"></div>
+      <div class="envelope-sheet"><div class="sheet-symbol">♡</div><span></span><span></span><span></span></div>
+      <div class="envelope-front"></div>
+      <div class="wax-seal"><span>♥</span></div>
+    </div>
+    <div id="letterSparks" class="letter-sparks"></div>
+  </div>
+  <article id="letterReading" class="letter-reading" hidden>
+    <div class="letter-reading-scroll" id="letterScroll" tabindex="0" aria-label="Leia a carta completa">
+      <div class="letter-paper-inner">
+        <div class="letter-crest" aria-hidden="true"><span></span>♥<span></span></div>
+        <h2 id="letterTitle">Para o meu presente de Natal favorito,</h2>
+        <div class="letter-body">
+<p class="letter-paragraph">Desde aquela madrugada do dia 22 de novembro, às 02h43, tanta coisa mudou na minha vida. É engraçado pensar que, naquele momento, eu não fazia ideia do quanto você ainda se tornaria especial para mim.</p>
+<p class="letter-paragraph">Aos pouquinhos, você foi conquistando um espaço nos meus dias. Comecei a esperar pelas nossas conversas, a sentir saudade da sua voz e a querer compartilhar com você até as coisas mais bobas que aconteciam comigo.</p>
+<p class="letter-paragraph">Eu adoro o nosso jeitinho. Adoro nossas risadas, nossas brincadeiras, nossas implicâncias e até nossas pequenas maluquices. Adoro sentir que posso ser eu mesmo quando estou com você, sem precisar esconder nenhuma parte de quem sou.</p>
+<p class="letter-paragraph">Talvez você nem tenha dimensão do quanto a sua presença me faz bem. Muitas vezes, basta ouvir sua voz para que um dia completamente comum se torne um dos meus dias favoritos.</p>
+<p class="letter-paragraph letter-emphasis">Lembra quando eu te disse que a minha música favorita era a sua voz? Pois é, continua sendo.</p>
+<p class="letter-paragraph">Nesse Natal, eu poderia te desejar inúmeras coisas, mas existe algo que eu desejo especialmente para nós: que nunca nos faltem carinho, cumplicidade, paciência e motivos para sorrir. Que possamos continuar criando nossas memórias, tirando nossas fotinhos combinando e vivendo todas aquelas pequenas coisas que, para mim, significam tanto.</p>
+<p class="letter-paragraph">Não quero te prometer uma história perfeita, porque nenhuma história é. Mas quero construir uma história que tenha a nossa cara. Quero conhecer cada vez mais sobre você, comemorar suas conquistas, estar presente nos dias difíceis e cuidar com carinho daquilo que estamos construindo.</p>
+<p class="letter-paragraph">Quero estar ao seu lado nos próximos Natais, nos dias especiais e, principalmente, naqueles dias comuns que acabam se tornando especiais simplesmente porque tenho você comigo.</p>
+<p class="letter-paragraph letter-emphasis">De todos os presentes que eu poderia receber neste Natal, ter conhecido você foi o melhor, o mais incrível.</p>
+<p class="letter-paragraph">E se você chegou até aqui, provavelmente já percebeu que essa árvore, essas fotografias, esses presentes e cada palavrinha que escrevi não foram feitos por acaso.</p>
+<p class="letter-paragraph">Eu queria encontrar uma maneira especial de demonstrar o que sinto por você.</p>
+<p class="letter-paragraph">Mas também queria que este Natal marcasse o início de um novo capítulo da nossa história.</p>
+<p class="letter-paragraph">Um capítulo que eu adoraria escrever ao seu lado.</p>
+        </div>
+        <div class="letter-finale">
+          <div class="final-heart" aria-hidden="true">♥</div>
+          <p>Por isso, meu amor, tenho uma pergunta muito especial para te fazer... ❤️</p>
+          <button class="gold" id="question">Qual é a pergunta? <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="letter-reading-progress" role="progressbar" aria-label="Progresso da leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="letterProgress"><span></span></div>
+  </article>
+</dialog>
+<dialog id="ask" class="proposal-dialog" aria-labelledby="proposalTitle">
+  <button class="close proposal-close" data-close aria-label="Fechar pedido">×</button>
+  <div class="proposal-field" id="proposalParticles" aria-hidden="true"></div>
+  <article class="proposal-card">
+    <div class="proposal-emblem" aria-hidden="true">
+      <span class="emblem-orbit orbit-first"></span>
+      <span class="emblem-orbit orbit-second"></span>
+      <span class="emblem-glow"></span>
+      <span class="emblem-heart">♥</span>
+      <span class="emblem-star star-left">✦</span>
+      <span class="emblem-star star-right">✧</span>
+    </div>
+    <div class="proposal-heading">
+      <h2 id="proposalTitle">Você aceita<br><em>namorar comigo?</em></h2>
+      <p>Quero escrever os próximos capítulos da nossa história ao seu lado.</p>
+    </div>
+    <div class="proposal-divider" aria-hidden="true"><span></span>♡<span></span></div>
+    <div id="arena">
+      <button class="gold" id="yes">SIM! <span aria-hidden="true">♥</span></button>
+      <button id="no">NÃO</button>
+    </div>
+  </article>
+</dialog>
+<dialog id="done" class="proposal-dialog celebration-dialog" aria-labelledby="celebrationTitle">
+  <button class="close proposal-close" data-close aria-label="Fechar comemoração">×</button>
+  <div id="finalFireworks" aria-hidden="true"></div>
+  <div class="celebration-particles" id="celebrationParticles" aria-hidden="true"></div>
+  <article class="proposal-card celebration-card">
+    <figure class="final-photo">
+      <img src="assets/fotos/foto3.webp" alt="Uma lembrança de vocês juntos na neve de Natal">
+      <figcaption>O começo de um novo capítulo ♡</figcaption>
+    </figure>
+    <div class="final-story">
+      <div class="final-emblem" aria-hidden="true"><span></span>♥<span></span></div>
+      <h2 id="celebrationTitle">Agora é oficial!</h2>
+      <p class="celebration-copy">Que venham muitos capítulos lindos ao seu lado. ❤️</p>
+      <p class="relationship-date">Desde <time id="relationshipDate"></time></p>
+      <div class="relationship-clock" role="group" aria-label="Tempo de namoro">
+        <div><strong id="clockDays">00</strong><span>dias</span></div>
+        <div><strong id="clockHours">00</strong><span>horas</span></div>
+        <div><strong id="clockMinutes">00</strong><span>minutos</span></div>
+        <div><strong id="clockSeconds">00</strong><span>segundos</span></div>
+      </div>
+      <p class="celebration-closing">O meu Natal favorito não será lembrado pelos presentes que recebi, mas pela pessoa com quem comecei uma nova história.</p>
+      <div class="final-signoff">Feliz Natal, meu amor. ♡</div>
+    </div>
+  </article>
+</dialog>
+</body>
+</html>
